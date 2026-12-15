@@ -22,7 +22,7 @@ Intercambio familiar con un máximo de $50.000 COP. Código estático para GitHu
 
 ## Comportamiento
 
-- De 1 a 3 deseos distintos de hasta 1.000 caracteres. Se editan hasta que la última persona guarda su carta; luego quedan cerrados.
+- De 1 a 3 deseos distintos sin límite de caracteres impuesto por la aplicación (sujeto a límites técnicos de la plataforma). Se editan hasta que la última persona guarda su carta; luego quedan cerrados.
 - Se muestran los nombres de quienes faltan, solo a los participantes con invitación válida. No se muestran sus deseos hasta que corresponda revelar el destinatario.
 - El sorteo se realiza automáticamente una vez, en la misma transacción que completa la lista, con una permutación aleatoria sin autoasignaciones. Cada participante recibe un regalo. La asignación queda guardada.
 - El administrador puede consultar toda la relación tras el sorteo, el estado de revelación, copiar enlaces y exportar CSV. Para minimizar exposición, el inicio de sesión del administrador no persiste tras recargar la página.
@@ -37,4 +37,4 @@ Las tablas están en `santa_private` con RLS y sin permisos directos para los cl
 Documentación: [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [Supabase funciones](https://supabase.com/docs/guides/database/functions), [Claves API](https://supabase.com/docs/guides/getting-started/api-keys).
 
 ### Actualización de una instalación existente
-Ejecuta únicamente `actualizar_limite_1000.sql` en SQL Editor y actualiza `app.js` en GitHub. No vuelvas a ejecutar `schema.sql` en una instalación existente.
+Ejecuta únicamente `actualizar_sin_limite.sql` en SQL Editor y actualiza `app.js`, `index.html`, `schema.sql` y `README.md` en GitHub. No vuelvas a ejecutar `schema.sql` en una instalación existente.
