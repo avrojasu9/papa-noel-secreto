@@ -41,7 +41,7 @@ begin
  select * into p from santa_private.people where id=p.id;
  if new_wishes is not null then
   if e.drawn_at is not null then raise exception 'El sorteo ya está cerrado'; end if;
-  if cardinality(new_wishes) not between 1 and 3 or exists(select 1 from unnest(new_wishes) x where x is null or length(btrim(x)) not between 1 and 160) then raise exception 'Escribe de 1 a 3 opciones válidas'; end if;
+  if cardinality(new_wishes) not between 1 and 3 or exists(select 1 from unnest(new_wishes) x where x is null or length(btrim(x)) not between 1 and 1000) then raise exception 'Escribe de 1 a 3 opciones válidas, de máximo 1000 caracteres cada una'; end if;
   select array_agg(btrim(x) order by ord) into cleaned from unnest(new_wishes) with ordinality as w(x,ord);
   if (select count(distinct lower(x)) from unnest(cleaned) x)<>cardinality(cleaned) then raise exception 'No repitas opciones'; end if;
   update santa_private.people set wishes=cleaned where id=p.id;
